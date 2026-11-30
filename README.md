@@ -83,7 +83,7 @@ BTL_VXLVDK/
 
 ---
 
-## 5. Hướng dẫn vận hành 
+## 5. Hướng dẫn vận hành
 
 - **Khởi động hệ thống (`MODE_NORMAL`):** Sau khi cấp nguồn hoặc nhấn nút Reset, hệ thống mặc định chạy ở chế độ Tự động với thời gian ban đầu (`Đỏ = 5s`, `Xanh = 3s`, `Vàng = 2s`). Màn hình LCD hiển thị trạng thái pha đèn, thời gian đếm ngược và thông số nhiệt độ, độ ẩm từ DHT20.
 - **Chuyển đổi chế độ (`Nút 0`):** Nhấn `Nút 0` để chuyển tuần tự giữa các chế độ:
