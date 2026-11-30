@@ -10,3 +10,5 @@ Release/
 .settings/
 *.launch
 *.cfg
+.DS_Store
+**/.DS_Store
