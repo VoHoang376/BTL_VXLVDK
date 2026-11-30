@@ -70,9 +70,6 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void Task_BlinkLED(void) {
-    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
-}
 
 void Task_FSM(void) {
     fsm_mode_switch();
@@ -86,23 +83,6 @@ void Task_FSM(void) {
     }
 }
 
-void Task_Test_Display(void) {
-    DHT20_Data_t env = dht20_get_data();
-
-    lcd_set_cursor(0, 0);
-    lcd_print_str("CO3009 TEST OK! ");
-
-    lcd_set_cursor(1, 0);
-    if (env.is_valid) {
-        lcd_print_str("T:");
-        lcd_print_float(env.temperature, 1);
-        lcd_print_str("C H:");
-        lcd_print_float(env.humidity, 1);
-        lcd_print_str("% ");
-    } else {
-        lcd_print_str("Reading DHT20...");
-    }
-}
 /* USER CODE END 0 */
 
 /**
@@ -145,11 +125,9 @@ int main(void)
     HAL_NVIC_EnableIRQ(TIM2_IRQn);
     HAL_TIM_Base_Start_IT(&htim2);
 
-    // Các task của TV2 (Nút nhấn & FSM)
 	SCH_Add_Task(button_reading, 0, 1);
 	SCH_Add_Task(Task_FSM, 5, 5);
 
-	// Các task của TV1 (DHT20 & LCD)
 	SCH_Add_Task(dht20_read_task, 0, 10);
 	SCH_Add_Task(lcd_display_update_task, 10, 10);
   /* USER CODE END 2 */
