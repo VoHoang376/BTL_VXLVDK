@@ -5,7 +5,7 @@ static int blink_counter = 0;
 static int blink_state = 0;
 
 void fsm_mode_switch(void) {
-    if (isButtonPressed(0)) { // Nút 0: AUTO -> MANUAL -> TUN_GRN -> TUN_YEL -> AUTO
+    if (isButtonPressed(0)) {
         mode++;
         if (mode > MODE_TUNE_YELLOW) {
             mode = MODE_NORMAL;
@@ -34,7 +34,6 @@ void fsm_tuning_run(void) {
         return;
     }
 
-    // Nhấp nháy LED 2Hz (đảo mỗi 250ms = 5 x 50ms)
     blink_counter++;
     if (blink_counter >= 5) {
         blink_counter = 0;
@@ -46,15 +45,15 @@ void fsm_tuning_run(void) {
             if (blink_state) { set_Traffic_1_Green(); set_Traffic_2_Green(); }
             else             { set_Traffic_1_Off();   set_Traffic_2_Off(); }
 
-            if (isButtonPressed(2)) { // Nút 2: -1s
+            if (isButtonPressed(2)) {
                 temp_green--;
                 if (temp_green < 1) temp_green = 99;
             }
-            if (isButtonPressed(3)) { // Nút 3: +1s
+            if (isButtonPressed(3)) {
                 temp_green++;
                 if (temp_green > 99) temp_green = 1;
             }
-            if (isButtonPressed(1)) { // Nút 1: SET
+            if (isButtonPressed(1)) {
                 time_green = temp_green;
                 time_red = time_green + time_yellow;
             }
@@ -64,15 +63,15 @@ void fsm_tuning_run(void) {
             if (blink_state) { set_Traffic_1_Yellow(); set_Traffic_2_Yellow(); }
             else             { set_Traffic_1_Off();    set_Traffic_2_Off(); }
 
-            if (isButtonPressed(2)) { // Nút 2: -1s
+            if (isButtonPressed(2)) {
                 temp_yellow--;
                 if (temp_yellow < 1) temp_yellow = 99;
             }
-            if (isButtonPressed(3)) { // Nút 3: +1s
+            if (isButtonPressed(3)) {
                 temp_yellow++;
                 if (temp_yellow > 99) temp_yellow = 1;
             }
-            if (isButtonPressed(1)) { // Nút 1: SET
+            if (isButtonPressed(1)) {
                 time_yellow = temp_yellow;
                 time_red = time_green + time_yellow;
             }

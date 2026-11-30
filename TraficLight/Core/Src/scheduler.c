@@ -2,7 +2,6 @@
 #include "scheduler.h"
 #include "stm32f1xx.h"
 
-/* Cau truc cua mot task */
 typedef struct {
     void (*pTask)(void);
     uint32_t Delay;
@@ -10,14 +9,12 @@ typedef struct {
     uint32_t TaskID;
 } sTask;
 
-/* Danh sach task */
 static sTask SCH_tasks_G[SCH_MAX_TASKS];
 
 static uint8_t SCH_count = 0;
 static uint32_t current_task_id = 1;
 
 
-/* Bao ve danh sach task khi ISR co the can thiep */
 static uint32_t SCH_Enter_Critical(void) {
     uint32_t primask = __get_PRIMASK();
     __disable_irq();
@@ -29,7 +26,6 @@ static void SCH_Exit_Critical(uint32_t primask) {
 }
 
 
-/* Tim mot TaskID chua duoc su dung */
 static uint32_t SCH_Get_New_TaskID(void) {
     uint32_t id;
     uint8_t found;
@@ -56,16 +52,13 @@ static uint32_t SCH_Get_New_TaskID(void) {
 }
 
 
-/* Xoa task tai vi tri index */
 static void SCH_Remove_Task(uint8_t index) {
 
-    /* Cong Delay cua task bi xoa vao task ke tiep */
     if (index + 1 < SCH_count) {
         SCH_tasks_G[index + 1].Delay +=
             SCH_tasks_G[index].Delay;
     }
 
-    /* Dich cac task phia sau len mot vi tri */
     for (uint8_t i = index; i < SCH_count - 1; i++) {
         SCH_tasks_G[i] = SCH_tasks_G[i + 1];
     }
@@ -79,7 +72,6 @@ static void SCH_Remove_Task(uint8_t index) {
 }
 
 
-/* Khoi tao Scheduler */
 void SCH_Init(void) {
 
     uint32_t primask = SCH_Enter_Critical();
@@ -98,7 +90,6 @@ void SCH_Init(void) {
 }
 
 
-/* Them task vao Delta List */
 uint32_t SCH_Add_Task(
     void (*pFunc)(void),
     uint32_t DELAY,
@@ -120,7 +111,6 @@ uint32_t SCH_Add_Task(
     uint32_t newDelay = DELAY;
     uint8_t insertIndex = 0;
 
-    /* Tim vi tri chen */
     while (
         insertIndex < SCH_count &&
         newDelay >= SCH_tasks_G[insertIndex].Delay
@@ -129,18 +119,15 @@ uint32_t SCH_Add_Task(
         insertIndex++;
     }
 
-    /* Dich cac task phia sau */
     for (uint8_t i = SCH_count; i > insertIndex; i--) {
         SCH_tasks_G[i] = SCH_tasks_G[i - 1];
     }
 
-    /* Chen task moi */
     SCH_tasks_G[insertIndex].pTask = pFunc;
     SCH_tasks_G[insertIndex].Delay = newDelay;
     SCH_tasks_G[insertIndex].Period = PERIOD;
     SCH_tasks_G[insertIndex].TaskID = newTaskID;
 
-    /* Dieu chinh Delay cua task dung sau */
     if (insertIndex < SCH_count) {
         SCH_tasks_G[insertIndex + 1].Delay -= newDelay;
     }
@@ -153,7 +140,6 @@ uint32_t SCH_Add_Task(
 }
 
 
-/* Xoa task theo TaskID */
 uint8_t SCH_Delete_Task(uint32_t taskID) {
 
     uint32_t primask = SCH_Enter_Critical();
@@ -174,7 +160,6 @@ uint8_t SCH_Delete_Task(uint32_t taskID) {
 }
 
 
-/* Cap nhat thoi gian - O(1) */
 void SCH_Update(void) {
 
     if (SCH_count == 0) {
@@ -187,7 +172,6 @@ void SCH_Update(void) {
 }
 
 
-/* Thuc thi task da den han */
 void SCH_Dispatch_Tasks(void) {
 
     void (*pFunc)(void) = 0;
@@ -203,7 +187,6 @@ void SCH_Dispatch_Tasks(void) {
         pFunc = SCH_tasks_G[0].pTask;
         period = SCH_tasks_G[0].Period;
 
-        /* Xoa task khoi danh sach truoc khi goi callback */
         SCH_Remove_Task(0);
     }
 
@@ -211,10 +194,8 @@ void SCH_Dispatch_Tasks(void) {
 
     if (pFunc != 0) {
 
-        /* Thuc thi callback khi khong khoa interrupt */
         pFunc();
 
-        /* Dang ky lai task neu la periodic task */
         if (period > 0) {
             SCH_Add_Task(pFunc, period, period);
         }

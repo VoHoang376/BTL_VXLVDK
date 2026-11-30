@@ -6,7 +6,6 @@
 
 static I2C_HandleTypeDef *lcd_i2c = NULL;
 
-// Các bit điều khiển trên module PCF8574 (P0=RS, P1=RW, P2=EN, P3=Backlight)
 #define LCD_RS          0x01
 #define LCD_EN          0x04
 #define LCD_BACKLIGHT   0x08
@@ -37,7 +36,6 @@ static void lcd_send_data(uint8_t data) {
 void lcd_init(I2C_HandleTypeDef *hi2c) {
     lcd_i2c = hi2c;
 
-    // Chuỗi khởi tạo chuẩn HD44780 chế độ 4-bit (chạy 1 lần duy nhất lúc khởi động)
     HAL_Delay(50);
     lcd_send_cmd(0x30);
     HAL_Delay(5);
@@ -45,23 +43,22 @@ void lcd_init(I2C_HandleTypeDef *hi2c) {
     HAL_Delay(1);
     lcd_send_cmd(0x30);
     HAL_Delay(10);
-    lcd_send_cmd(0x20); // Chuyển sang giao tiếp 4-bit
+    lcd_send_cmd(0x20);
     HAL_Delay(10);
 
-    lcd_send_cmd(0x28); // 4-bit, 2 dòng, font 5x8
+    lcd_send_cmd(0x28);
     HAL_Delay(1);
-    lcd_send_cmd(0x08); // Tắt hiển thị
+    lcd_send_cmd(0x08);
     HAL_Delay(1);
-    lcd_send_cmd(0x01); // Xóa màn hình
+    lcd_send_cmd(0x01);
     HAL_Delay(2);
-    lcd_send_cmd(0x06); // Tự động dịch con trỏ sang phải
+    lcd_send_cmd(0x06);
     HAL_Delay(1);
-    lcd_send_cmd(0x0C); // Bật hiển thị, tắt con trỏ nhấp nháy
+    lcd_send_cmd(0x0C);
 }
 
 void lcd_clear(void) {
     lcd_send_cmd(0x01);
-    // Lưu ý: Lệnh clear cần ~1.5ms để LCD thực thi, tránh gọi liên tục trong vòng lặp
 }
 
 void lcd_set_cursor(uint8_t row, uint8_t col) {
@@ -110,7 +107,6 @@ void lcd_print_float(float num, uint8_t decimals) {
     lcd_print_str(buf);
 }
 
-// Bộ nhớ đệm lưu nội dung cũ của 2 dòng để chống nhấp nháy
 static char prev_line0[17] = "";
 static char prev_line1[17] = "";
 
@@ -118,7 +114,6 @@ void lcd_display_update_task(void) {
     char line0[17];
     char line1[17];
 
-    // 1. Dòng 0: Hiển thị theo Mode & thông số đang chỉnh (đủ 16 ký tự)
     switch (mode) {
         case MODE_NORMAL:
             switch (status_auto) {
@@ -173,7 +168,6 @@ void lcd_display_update_task(void) {
             break;
     }
 
-    // 2. Dòng 1: Nhiệt độ & độ ẩm từ DHT20
     DHT20_Data_t env = dht20_get_data();
     if (env.is_valid) {
         int t_int = (int)env.temperature;
@@ -185,7 +179,6 @@ void lcd_display_update_task(void) {
         snprintf(line1, sizeof(line1), "DHT20 Reading...");
     }
 
-    // 3. Chỉ cập nhật dòng nào có nội dung thay đổi (không gọi lcd_clear)
     if (strcmp(line0, prev_line0) != 0) {
         lcd_set_cursor(0, 0);
         lcd_print_str(line0);

@@ -143,15 +143,15 @@ int main(void)
     SCH_Init();
     HAL_NVIC_SetPriority(TIM2_IRQn, 0, 0);
     HAL_NVIC_EnableIRQ(TIM2_IRQn);
-    HAL_TIM_Base_Start_IT(&htim2); // Tick = 10ms
+    HAL_TIM_Base_Start_IT(&htim2);
 
     // Các task của TV2 (Nút nhấn & FSM)
-	SCH_Add_Task(button_reading, 0, 1);   // Quét nút nhấn mỗi 10ms
-	SCH_Add_Task(Task_FSM, 5, 5);         // Chạy toàn bộ FSM (Mode + Auto + Manual + Tuning) mỗi 50ms
+	SCH_Add_Task(button_reading, 0, 1);
+	SCH_Add_Task(Task_FSM, 5, 5);
 
 	// Các task của TV1 (DHT20 & LCD)
-	SCH_Add_Task(dht20_read_task, 0, 10);          // Đọc cảm biến mỗi 100ms
-	SCH_Add_Task(lcd_display_update_task, 10, 10); // Cập nhật LCD mỗi 100ms
+	SCH_Add_Task(dht20_read_task, 0, 10);
+	SCH_Add_Task(lcd_display_update_task, 10, 10);
   /* USER CODE END 2 */
 
   /* Infinite loop */

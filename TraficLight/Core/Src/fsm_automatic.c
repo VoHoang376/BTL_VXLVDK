@@ -6,7 +6,6 @@ int auto_counter = 0;
 static int tick_1s_counter = 0;
 
 void fsm_automatic_run(void) {
-    // Chỉ chạy đèn tự động khi hệ thống đang ở MODE_NORMAL
     if (mode != MODE_NORMAL) {
         tick_1s_counter = 0;
         return;
@@ -21,7 +20,7 @@ void fsm_automatic_run(void) {
             set_Traffic_2_Green();
 
             tick_1s_counter++;
-            if (tick_1s_counter >= 20) { // 20 x 50ms = 1s
+            if (tick_1s_counter >= 20) {
                 tick_1s_counter = 0;
                 auto_counter--;
                 if (auto_counter <= 0) {
