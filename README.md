@@ -4,6 +4,10 @@ Báo cáo bài tập lớn môn **Vi Xử Lý – Vi Điều Khiển (CO3009)**.
 Học kỳ 1, năm học 2026–2027.
 Trường Đại học Bách khoa – Đại học Quốc gia TP. Hồ Chí Minh.
 
+## Thành viên nhóm
+- Thành viên 1: Võ Khắc Minh Hoàng - 2411133
+- Thành viên 2: Tôn Thất Bửu Lân - 2411856
+
 ---
 
 ## 1. Mô tả dự án
