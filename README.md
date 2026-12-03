@@ -3,6 +3,8 @@
 Báo cáo bài tập lớn môn Vi Xử Lý – Vi Điều Khiển (CO3009).
 Học kỳ 1, năm học 2026–2027.
 Trường Đại học Bách khoa – Đại học Quốc gia TP. Hồ Chí Minh.
+# BTL Vi Xử Lý - Vi Điều Khiển (CO3009)
+**Đề tài:** Hệ thống đèn giao thông 2 tuyến đường trên mạch XNUCLEO-F103RB
 
 ## Thành viên nhóm
 - Thành viên 1: Võ Khắc Minh Hoàng - 2411133
@@ -97,3 +99,8 @@ BTL_VXLVDK/
   - Đèn Xanh hoặc đèn Vàng ở cả 2 tuyến nhấp nháy với tần số `2Hz` để báo hiệu thông số đang chỉnh.
   - Nhấn Nút 2 để giảm giá trị thời gian (`-1s`), nhấn Nút 3 để tăng giá trị thời gian (`+1s`) trong phạm vi `1 – 99s`.
   - Nhấn Nút 1 để xác nhận lưu giá trị mới; hệ thống tự động tính lại thời gian đèn Đỏ theo công thức `time_red = time_green + time_yellow`.
+## Hướng dẫn cài đặt và Build
+1. Clone nhánh `dev` về máy cục bộ.
+2. Mở STM32CubeIDE, chọn File > Import > General > Existing Projects into Workspace.
+3. Chọn thư mục chứa repository.
+4. Build project và đảm bảo mạch NUCLEO-F103RB đã được cấu hình Debug Serial Wire.
